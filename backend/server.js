@@ -264,8 +264,22 @@ app.post('/api/orders', verifyToken, async (req, res) => {
 
     if (req.body.fromCart) {
       const [carts] = await conn.query('SELECT id FROM carts WHERE user_id = ?', [req.user.id]);
-      if (carts.length > 0) {
-        await conn.query('DELETE FROM carts_item WHERE cart_id = ?', [carts[0].id]);
+      if (carts.length > 0 && Array.isArray(items) && items.length > 0) {
+        const checkedProductIds = [
+          ...new Set(
+            items
+              .map((i) => Number(i.product_id))
+              .filter((id) => Number.isInteger(id) && id > 0)
+          ),
+        ];
+
+        if (checkedProductIds.length > 0) {
+          const placeholders = checkedProductIds.map(() => '?').join(',');
+          await conn.query(
+            `DELETE FROM carts_item WHERE cart_id = ? AND product_id IN (${placeholders})`,
+            [carts[0].id, ...checkedProductIds]
+          );
+        }
       }
     }
 

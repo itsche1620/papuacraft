@@ -4,6 +4,7 @@ import api from '../api/axios';
 
 export default function Register() {
   const [form, setForm] = useState({ nama: '', email: '', password: '', no_telepon: '', alamat: '' });
+  const [showPassword, setShowPassword] = useState(false);
   const [msg, setMsg] = useState('');
   const [error, setError] = useState('');
   const navigate = useNavigate();
@@ -47,7 +48,23 @@ export default function Register() {
             </div>
             <div className="mb-3">
               <label className="form-label">Password</label>
-              <input type="password" className="form-control" required onChange={(e) => setForm({ ...form, password: e.target.value })} />
+              <div className="input-group">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  className="form-control"
+                  required
+                  onChange={(e) => setForm({ ...form, password: e.target.value })}
+                />
+                <button
+                  type="button"
+                  className="btn btn-outline-secondary"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Sembunyikan password' : 'Lihat password'}
+                  title={showPassword ? 'Sembunyikan password' : 'Lihat password'}
+                >
+                  <i className={`bi ${showPassword ? 'bi-eye-slash' : 'bi-eye'}`}></i>
+                </button>
+              </div>
             </div>
             <button type="submit" className="btn btn-brown w-100 py-2">Daftar</button>
           </form>
