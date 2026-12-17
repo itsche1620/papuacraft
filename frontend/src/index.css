@@ -1,0 +1,75 @@
+:root {
+  --pc-brown: #4E2A14;
+  --pc-brown-hover: #3B1F0E;
+  --pc-cream: #F6F1EA;
+  --pc-border: #D9CFC4;
+}
+
+body {
+  background-color: var(--pc-cream);
+  color: #2B1D14;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+}
+
+.pc-navbar {
+  background-color: var(--pc-brown);
+  color: #fff;
+}
+
+.btn-brown {
+  background-color: var(--pc-brown);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+}
+
+.btn-brown:hover {
+  background-color: var(--pc-brown-hover);
+  color: #fff;
+}
+
+.auth-split {
+  min-height: 100vh;
+  display: flex;
+}
+
+.auth-motif {
+  flex: 1;
+  background:
+    radial-gradient(circle at 20% 20%, #8C3B1C 0%, transparent 45%),
+    radial-gradient(circle at 80% 80%, #A94A1E 0%, transparent 50%),
+    linear-gradient(135deg, #3B180C 0%, #6A250F 50%, #2B1007 100%);
+  position: relative;
+}
+
+.auth-form-side {
+  flex: 1;
+  background-color: #FAF6F0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.product-card {
+  border: 1px solid var(--pc-border);
+  border-radius: 10px;
+  background: #fff;
+  transition: transform 0.15s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+}
+
+.thankyou-screen {
+  min-height: 100vh;
+  background-color: var(--pc-brown);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
