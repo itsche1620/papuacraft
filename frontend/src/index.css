@@ -52,6 +52,11 @@ body {
   padding: 2rem;
 }
 
+.catalog-wrapper {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
 .product-card {
   border: 1px solid var(--pc-border);
   border-radius: 10px;

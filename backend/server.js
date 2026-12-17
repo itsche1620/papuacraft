@@ -232,7 +232,7 @@ app.delete('/api/cart/:itemId', verifyToken, async (req, res) => {
 app.post('/api/orders', verifyToken, async (req, res) => {
   const conn = await db.getConnection();
   try {
-    const { nama_penerima, no_telepon, alamat, items } = req.body;
+    const { nama_penerima, no_telepon, alamat, metode_pembayaran = 'Transfer', items } = req.body;
     if (!nama_penerima || !no_telepon || !alamat || !items || items.length === 0) {
       return res.status(400).json({ message: 'Data checkout tidak lengkap.' });
     }
@@ -245,8 +245,8 @@ app.post('/api/orders', verifyToken, async (req, res) => {
     }
 
     const [orderResult] = await conn.query(
-      'INSERT INTO orders (user_id, nama_penerima, no_telepon, alamat, total_harga, status) VALUES (?, ?, ?, ?, ?, ?)',
-      [req.user.id, nama_penerima, no_telepon, alamat, totalHarga, 'diproses']
+      'INSERT INTO orders (user_id, nama_penerima, no_telepon, alamat, total_harga, metode_pembayaran, status) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      [req.user.id, nama_penerima, no_telepon, alamat, totalHarga, metode_pembayaran, 'diproses']
     );
     const orderId = orderResult.insertId;
 
@@ -262,7 +262,6 @@ app.post('/api/orders', verifyToken, async (req, res) => {
       );
     }
 
-    // Kosongkan keranjang jika checkout dari keranjang
     if (req.body.fromCart) {
       const [carts] = await conn.query('SELECT id FROM carts WHERE user_id = ?', [req.user.id]);
       if (carts.length > 0) {
@@ -271,7 +270,11 @@ app.post('/api/orders', verifyToken, async (req, res) => {
     }
 
     await conn.commit();
-    res.status(201).json({ message: 'Pesanan berhasil dibuat!', order_id: orderId });
+    res.status(201).json({
+      message: `Transaksi menggunakan ${metode_pembayaran} berhasil!`,
+      order_id: orderId,
+      metode_pembayaran,
+    });
   } catch (err) {
     await conn.rollback();
     res.status(500).json({ message: err.message });

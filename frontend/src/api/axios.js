@@ -12,4 +12,9 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+export function getProductImageUrl(filename) {
+  if (!filename) return 'https://via.placeholder.com/240x180?text=PapuaCraft';
+  return `${BASE_URL}/uploads/${filename}`;
+}
+
 export default api;
